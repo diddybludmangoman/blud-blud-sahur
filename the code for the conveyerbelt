@@ -1,0 +1,31 @@
+import qwiic_scmd
+import time
+import keyboard
+
+motor_driver = qwiic_scmd.QwiicScmd()
+if not motor_driver.connected:
+        print ("OUR GUNNER HAS BEEN KNOCKED UNCONCIOUS!!! MOBILITY KILLED")
+        exit()
+try:
+        while True:
+                if keyboard.is_pressed("6"):
+                        motor_driver.begin()
+                        motor_driver.enable()
+                        motor_driver.set_drive( 0, 0, 0)
+                        motor_driver.set_drive( 1, 0, 0)
+                        motor_driver.set_drive(0, 1, 225)
+                        motor_driver.set_drive(1, 1 , 225)
+                        time.sleep(5)
+                        
+        
+                if keyboard.is_pressed("7"):
+                        
+                        motor_driver.begin()
+                        motor_driver.enable()
+                        motor_driver.set_drive(0, 0, 0)
+                        motor_driver.set_drive(1, 0, 0)
+                        motor_driver.set_drive(0, 0, 148)
+                        motor_driver.set_drive(1, 0 , 255)
+                        time.sleep(5)
+except KeyboardInterrupt:
+        motor_driver.disable()
